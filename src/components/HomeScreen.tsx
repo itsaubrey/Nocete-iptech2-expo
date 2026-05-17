@@ -1,30 +1,43 @@
 import React from "react";
-import { View, Text, Button, StyleSheet } from "react-native";
+import EntryForm from "../features/entries/form";
+import EntryList from "../features/entries/list";
+import { useEntries } from "../features/entries/useEntries";
 
-type Props = {
-  username: string;
-  onLogout: () => void;
+const HomeScreen = () => {
+  const {
+    entries,
+    editing,
+    setEditing,
+    addEntry,
+    updateEntry,
+    deleteEntry
+  } = useEntries();
+
+  return React.createElement(
+    "div",
+    { style: { padding: "20px" } },
+    [
+      React.createElement(
+        "h1",
+        { key: "title" },
+        "Things I Learned Today"
+      ),
+
+      React.createElement(EntryForm, {
+        key: "form",
+        addEntry: addEntry,
+        updateEntry: updateEntry,
+        editingEntry: editing
+      }),
+
+      React.createElement(EntryList, {
+        key: "list",
+        entries: entries,
+        onEdit: setEditing,
+        onDelete: deleteEntry
+      })
+    ]
+  );
 };
 
-export default function HomeScreen({ username, onLogout }: Props) {
-  return (
-    <View>
-      <Text style={styles.title}>Welcome, {username} 👋</Text>
-      <Button
-        title="Logout"
-        onPress={() => {
-          console.log("Logout button pressed");
-          onLogout();
-        }}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  title: {
-    fontSize: 24,
-    marginBottom: 20,
-    textAlign: "center",
-  },
-});
+export default HomeScreen;

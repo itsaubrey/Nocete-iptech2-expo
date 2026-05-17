@@ -1,58 +1,47 @@
+import React from "react";
 
-import React from 'react';
-import { View, Text, TextInput, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-
-type HeaderProps = {
-  name: string;
-};
-
-const Header: React.FC<HeaderProps> = ({ name }) => {
+const Header = () => {
   return (
-    <View style={styles.container}>
-      {/* Dynamic Title */}
-      <Text style={styles.title}>Hello {name}</Text>
+    <header
+      style={{
+        background: "linear-gradient(135deg, #1f2937, #111827)",
+        color: "white",
+        padding: "20px 30px",
+        boxShadow: "0 2px 8px rgba(0,0,0,0.2)"
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "900px",
+          margin: "0 auto",
+          display: "flex",
+          flexDirection: "column",
+          gap: "5px"
+        }}
+      >
+        <h1
+          style={{
+            margin: 0,
+            fontSize: "1.8rem",
+            fontWeight: "600",
+            letterSpacing: "0.5px"
+          }}
+        >
+          📘 Things I Learned Today
+        </h1>
 
-      {/* Search Bar */}
-      <View style={styles.searchContainer}>
-        <Ionicons name="search" size={20} color="#888" style={styles.icon} />
-        <TextInput
-          placeholder="Search"
-          placeholderTextColor="#888"
-          style={styles.input}
-        />
-      </View>
-    </View>
+        <p
+          style={{
+            margin: 0,
+            fontSize: "0.9rem",
+            color: "#9ca3af"
+          }}
+        >
+          Track your daily learning and growth
+        </p>
+      </div>
+    </header>
   );
 };
 
 export default Header;
-
-const styles = StyleSheet.create({
-  container: {
-    paddingTop: 50,
-    paddingHorizontal: 15,
-    paddingBottom: 10,
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#efefef',
-    borderRadius: 10,
-    paddingHorizontal: 10,
-    height: 40,
-  },
-  icon: {
-    marginRight: 5,
-  },
-  input: {
-    flex: 1,
-    fontSize: 16,
-  },
-});
