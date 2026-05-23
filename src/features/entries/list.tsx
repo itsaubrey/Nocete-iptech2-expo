@@ -1,31 +1,31 @@
 import React from "react";
+import { FlatList, Text, StyleSheet } from "react-native";
+import Item from "./item";
 import { Entry } from "./type";
-import EntryItem from "./item";
-
 
 type Props = {
   entries: Entry[];
-  onEdit: (entry: Entry) => void;
-  onDelete: (id: number) => void;
+  onDelete: (id: string) => void;
 };
 
-const EntryList = ({ entries, onEdit, onDelete }: Props) => {
+export default function List({ entries, onDelete }: Props) {
   if (entries.length === 0) {
-    return React.createElement("p", null, "No entries yet.");
+    return <Text style={styles.empty}>No learnings added yet.</Text>;
   }
 
-  return React.createElement(
-    "div",
-    null,
-    entries.map(entry =>
-      React.createElement(EntryItem, {
-        key: entry.id,
-        entry: entry,
-        onEdit: onEdit,
-        onDelete: onDelete
-      })
-    )
+  return (
+    <FlatList
+      data={entries}
+      keyExtractor={(item) => item.id}
+      renderItem={({ item }) => <Item entry={item} onDelete={onDelete} />}
+    />
   );
-};
+}
 
-export default EntryList;
+const styles = StyleSheet.create({
+  empty: {
+    textAlign: "center",
+    color: "#777",
+    marginTop: 30,
+  },
+});

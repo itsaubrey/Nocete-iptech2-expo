@@ -1,50 +1,53 @@
 import React from "react";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { Entry } from "./type";
 
 type Props = {
   entry: Entry;
-  onEdit: (entry: Entry) => void;
-  onDelete: (id: number) => void;
+  onDelete: (id: string) => void;
 };
 
-const EntryItem = ({ entry, onEdit, onDelete }: Props) => {
-  return React.createElement(
-    "div",
-    {
-      style: {
-        border: "1px solid gray",
-        margin: "10px",
-        padding: "10px"
-      }
-    },
-    [
-      React.createElement("h3", { key: "title" }, entry.title),
+export default function Item({ entry, onDelete }: Props) {
+  return (
+    <View style={styles.card}>
+      <View>
+        <Text style={styles.title}>{entry.title}</Text>
+        <Text style={styles.description}>{entry.description}</Text>
+        <Text style={styles.date}>{entry.date}</Text>
+      </View>
 
-      React.createElement("p", { key: "desc" }, entry.description),
-
-      React.createElement("small", { key: "date" }, entry.date),
-
-      React.createElement("br", { key: "br" }),
-
-      React.createElement(
-        "button",
-        {
-          key: "edit",
-          onClick: () => onEdit(entry)
-        },
-        "Edit"
-      ),
-
-      React.createElement(
-        "button",
-        {
-          key: "delete",
-          onClick: () => onDelete(entry.id)
-        },
-        "Delete"
-      )
-    ]
+      <TouchableOpacity onPress={() => onDelete(entry.id)}>
+        <Text style={styles.delete}>Delete</Text>
+      </TouchableOpacity>
+    </View>
   );
-};
+}
 
-export default EntryItem;
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: "#fff",
+    padding: 15,
+    marginBottom: 12,
+    borderRadius: 12,
+    elevation: 2,
+  },
+  title: {
+    fontSize: 17,
+    fontWeight: "bold",
+    color: "#7A1F2B",
+  },
+  description: {
+    color: "#333",
+    marginTop: 5,
+  },
+  date: {
+    color: "#777",
+    fontSize: 12,
+    marginTop: 8,
+  },
+  delete: {
+    color: "#B00020",
+    marginTop: 10,
+    fontWeight: "bold",
+  },
+});

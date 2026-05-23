@@ -1,6 +1,6 @@
-export interface Entry {
-  id: number;
+export type Entry = {
+  id: string;
   title: string;
   description: string;
   date: string;
-}
+};
