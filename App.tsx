@@ -1,62 +1,65 @@
-import React, { useState } from "react";
+import "react-native-url-polyfill/auto";
+import React, { useEffect, useState } from "react";
+import { ActivityIndicator, View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createClient, Session } from "@supabase/supabase-js";
+
 import HomeScreen from "./src/components/HomeScreen";
 import LoginScreen from "./src/components/loginScreen";
 import UserScreen from "./src/components/user";
 
-type User = {
-  email: string;
-  password: string;
-};
+export const supabaseUrl = "https://ilqjjycclolfvaezklup.supabase.co";
+
+export const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlscWpqeWNjbG9sZnZhZXprbHVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5NjE3MjYsImV4cCI6MjA5NDUzNzcyNn0.xEhT7IDArXUkDzh9Jc3nUK_0ZKzAoaTdJFNePwyDdXA";
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  auth: {
+    storage: AsyncStorage,
+    autoRefreshToken: true,
+    persistSession: true,
+    detectSessionInUrl: false,
+  },
+});
 
 export default function App() {
   const [screen, setScreen] = useState<"login" | "register" | "home">("login");
-  const [users, setUsers] = useState<User[]>([]);
-  const [currentUser, setCurrentUser] = useState("");
+  const [session, setSession] = useState<Session | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const handleRegister = (email: string, password: string) => {
-    const existingUser = users.find((user) => user.email === email);
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setScreen(data.session ? "home" : "login");
+      setLoading(false);
+    });
 
-    if (existingUser) {
-      alert("This account already exists.");
-      return;
-    }
-
-    setUsers([...users, { email, password }]);
-    alert("Account created successfully!");
-    setScreen("login");
-  };
-
-  const handleLogin = (email: string, password: string) => {
-    const foundUser = users.find(
-      (user) => user.email === email && user.password === password
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setSession(session);
+        setScreen(session ? "home" : "login");
+      }
     );
 
-    if (!foundUser) {
-      alert("Invalid email or password.");
-      return;
-    }
+    return () => {
+      listener.subscription.unsubscribe();
+    };
+  }, []);
 
-    setCurrentUser(email);
-    setScreen("home");
-  };
+  if (loading) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center" }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
 
-  return (
-    <>
-      {screen === "login" && (
-        <LoginScreen
-          onLogin={handleLogin}
-          onCreateAccount={() => setScreen("register")}
-        />
-      )}
+  if (screen === "register") {
+    return <UserScreen onBackToLogin={() => setScreen("login")} />;
+  }
 
-      {screen === "register" && (
-        <UserScreen
-          onRegister={handleRegister}
-          onBackToLogin={() => setScreen("login")}
-        />
-      )}
+  if (session) {
+    return <HomeScreen userEmail={session.user.email ?? ""} />;
+  }
 
-      {screen === "home" && <HomeScreen userEmail={currentUser} />}
-    </>
-  );
+  return <LoginScreen onCreateAccount={() => setScreen("register")} />;
 }

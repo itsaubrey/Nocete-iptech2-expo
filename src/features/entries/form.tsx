@@ -7,10 +7,9 @@ import {
   StyleSheet,
   Alert,
 } from "react-native";
-import { Entry } from "./type";
 
 type Props = {
-  onAdd: (entry: Entry) => void;
+  onAdd: (title: string, description: string) => void;
 };
 
 export default function Form({ onAdd }: Props) {
@@ -23,14 +22,7 @@ export default function Form({ onAdd }: Props) {
       return;
     }
 
-    const newEntry: Entry = {
-      id: Date.now().toString(),
-      title,
-      description,
-      date: new Date().toLocaleDateString(),
-    };
-
-    onAdd(newEntry);
+    onAdd(title.trim(), description.trim());
     setTitle("");
     setDescription("");
   };
@@ -60,9 +52,7 @@ export default function Form({ onAdd }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    marginBottom: 20,
-  },
+  container: { marginBottom: 20 },
   input: {
     backgroundColor: "#fff",
     borderRadius: 10,
@@ -81,8 +71,5 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: "center",
   },
-  buttonText: {
-    color: "#fff",
-    fontWeight: "bold",
-  },
+  buttonText: { color: "#fff", fontWeight: "bold" },
 });

@@ -10,11 +10,11 @@ type Props = {
 export default function Item({ entry, onDelete }: Props) {
   return (
     <View style={styles.card}>
-      <View>
-        <Text style={styles.title}>{entry.title}</Text>
-        <Text style={styles.description}>{entry.description}</Text>
-        <Text style={styles.date}>{entry.date}</Text>
-      </View>
+      <Text style={styles.title}>{entry.title}</Text>
+      <Text style={styles.description}>{entry.description}</Text>
+      <Text style={styles.date}>
+        {new Date(entry.created_at).toLocaleDateString()}
+      </Text>
 
       <TouchableOpacity onPress={() => onDelete(entry.id)}>
         <Text style={styles.delete}>Delete</Text>
